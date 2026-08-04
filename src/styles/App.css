@@ -1,0 +1,146 @@
+@font-face {
+  font-family: "Jersey";
+  src:
+    url("../assets/fonts/jersey/Jersey10-Regular.woff2") format("woff2"),
+    url("../assets/fonts/jersey/Jersey10-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #151525;
+  padding: 0 4rem 4rem;
+  font-family: "Jersey", Consolas, Menlo, Monaco, "Courier New", monospace;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+}
+
+.app_name {
+  font-size: clamp(0.69rem, 2.5vw, 2.5rem);
+  color: white;
+}
+
+.cards_grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  margin-top: 4rem;
+  gap: 2rem;
+}
+
+.instructions {
+  color: #cddcf0;
+  text-shadow: 0 0 4px rgba(140, 180, 220, 0.5);
+  font-size: clamp(0.78rem, 1.5vw, 1.6rem);
+}
+
+.kaomoji {
+  text-wrap: nowrap;
+}
+
+.score_board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 4rem;
+  text-align: end;
+}
+
+.score_number {
+  color: #8fd3f4;
+  text-shadow: 0 0 6px rgba(143, 211, 244, 0.5);
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  font-variant-numeric: tabular-nums;
+  line-height: normal;
+}
+
+.score_title {
+  color: #cddcf0;
+  text-shadow: 0 0 4px rgba(140, 180, 220, 0.4);
+  font-size: clamp(0.78rem, 1.5vw, 1rem);
+  text-wrap: nowrap;
+}
+
+.game_area {
+  display: flex;
+  flex-direction: column;
+  background-color: #0f1420;
+  box-shadow: inset 0 0 20px rgba(91, 135, 168, 0.3);
+  padding: 5rem;
+}
+
+.header_group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.error_message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  color: #cddcf0;
+  text-shadow: 0 0 4px rgba(140, 180, 220, 0.5);
+  text-align: center;
+}
+
+.app_name h1 {
+  text-wrap: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .cards_grid {
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+  }
+  .card_name {
+    font-size: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .cards_grid {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+  }
+
+  .game_area {
+    padding: 3rem;
+  }
+
+  .header_group {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .score_board {
+    flex-direction: row;
+    text-align: center;
+    border: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .cards_grid {
+    grid-template-columns: repeat(1, minmax(150px, 1fr));
+  }
+
+  .card_name {
+    font-size: clamp(1rem, 6vw, 2rem);
+  }
+}

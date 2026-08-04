@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "Bitcount";
+  src:
+    url("../assets/fonts/bitcount/BitcountPropSingle-Regular.woff2")
+      format("woff2"),
+    url("../assets/fonts/bitcount/BitcountPropSingle-Regular.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.game_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 275px;
+  aspect-ratio: 2/3;
+  padding: 1rem;
+  background-color: #121a32;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  box-shadow: 0px 8px 16px rgba(5, 8, 20, 0.3);
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.22s ease-out;
+}
+
+.game_card:hover {
+  border: 1px solid rgba(126, 200, 240, 0.6);
+  box-shadow: 0 0 10px rgba(126, 200, 240, 0.15);
+  transform: translateY(-6px) scale(1.01);
+}
+
+.card_name {
+  font-family: "Bitcount", "Courier New", Courier, monospace;
+  color: white;
+  font-size: clamp(1rem, 1.5vw, 2rem);
+  text-align: center;
+}
