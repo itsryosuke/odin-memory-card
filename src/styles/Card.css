@@ -10,24 +10,26 @@
   font-display: swap;
 }
 
-.game_card {
+.card_face {
+  position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  max-width: 275px;
-  aspect-ratio: 2/3;
-  padding: 1rem;
+  padding: 0.5rem;
   background-color: #121a32;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 25px;
+  border-radius: 18px;
   box-shadow: 0px 8px 16px rgba(5, 8, 20, 0.3);
   transition:
     transform 0.22s ease-out,
     box-shadow 0.22s ease-out;
+  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
 }
 
-.game_card:hover {
+.card_face:hover {
   border: 1px solid rgba(126, 200, 240, 0.6);
   box-shadow: 0 0 10px rgba(126, 200, 240, 0.15);
   transform: translateY(-6px) scale(1.01);
@@ -36,6 +38,42 @@
 .card_name {
   font-family: "Bitcount", "Courier New", Courier, monospace;
   color: white;
-  font-size: clamp(1rem, 1.5vw, 2rem);
+  font-size: clamp(1rem, 12cqw, 2rem);
   text-align: center;
+}
+
+.card_wrapper {
+  max-width: 275px;
+  aspect-ratio: 2/3;
+  perspective: 1000px;
+  container-type: inline-size;
+}
+
+.card_flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+  transform: rotateY(0deg);
+}
+
+.card_back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #121a32;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0px 8px 16px rgba(5, 8, 20, 0.3);
+  background-image: url("/public/card-back-pokeball.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 45%;
+}
+
+.card_flipper.flipped {
+  transform: rotateY(180deg);
 }

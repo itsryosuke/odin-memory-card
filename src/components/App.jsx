@@ -11,6 +11,7 @@ function App() {
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(0);
   const [gameStatus, setGameStatus] = useState("ongoing");
+  const [isFlipped, setIsFlipped] = useState(false);
 
   useEffect(() => {
     fetchPokemon();
@@ -104,7 +105,11 @@ function App() {
         setHighScore(score + 1);
         setGameStatus("win");
       } else {
-        setData(shuffleCards(updatedData));
+        setIsFlipped(true);
+        setTimeout(() => {
+          setData(shuffleCards(updatedData));
+          setIsFlipped(false);
+        }, 900);
       }
     } else {
       if (score > highScore) {
@@ -177,7 +182,11 @@ function App() {
                 </p>
               )}
               {status === "success" && (
-                <GameGrid data={data} onClick={handleClick} />
+                <GameGrid
+                  data={data}
+                  onClick={handleClick}
+                  isFlipped={isFlipped}
+                />
               )}
             </div>
           </div>

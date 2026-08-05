@@ -1,10 +1,15 @@
 import Card from "./Card";
 
-function GameGrid({ data, onClick }) {
+function GameGrid({ data, onClick, isFlipped }) {
   return (
     <>
-      {data.map((pokemon) => (
-        <Card data={pokemon} key={pokemon.id} onClick={onClick}></Card>
+      {data.map((pokemon, index) => (
+        <Card
+          data={pokemon}
+          key={index}
+          onClick={onClick}
+          isFlipped={isFlipped}
+        ></Card>
       ))}
     </>
   );

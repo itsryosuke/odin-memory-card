@@ -1,0 +1,12 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- outer ball outline -->
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#7ec8f0" stroke-width="5" opacity="0.85"/>
+
+  <!-- horizontal divider line, left and right of the center button -->
+  <line x1="4" y1="50" x2="32" y2="50" stroke="#7ec8f0" stroke-width="5"/>
+  <line x1="68" y1="50" x2="96" y2="50" stroke="#7ec8f0" stroke-width="5"/>
+
+  <!-- center button: outer ring, background-colored gap, inner dot -->
+  <circle cx="50" cy="50" r="16" fill="#0f1420" stroke="#7ec8f0" stroke-width="5"/>
+  <circle cx="50" cy="50" r="6" fill="#7ec8f0"/>
+</svg>

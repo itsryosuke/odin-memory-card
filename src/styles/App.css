@@ -35,7 +35,7 @@ header {
 
 .cards_grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  grid-template-columns: repeat(6, minmax(150px, 275px));
   margin-top: 4rem;
   gap: 2rem;
 }
@@ -58,6 +58,7 @@ header {
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   padding-left: 4rem;
   text-align: end;
+  margin-left: 1rem;
 }
 
 .score_number {
@@ -81,6 +82,8 @@ header {
   background-color: #0f1420;
   box-shadow: inset 0 0 20px rgba(91, 135, 168, 0.3);
   padding: 5rem;
+  flex: 1;
+  max-width: max-content;
 }
 
 .header_group {
@@ -93,7 +96,7 @@ header {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 2.5rem;
+  font-size: clamp(1.2rem, 2.8vw, 2.5rem);
   color: #cddcf0;
   text-shadow: 0 0 4px rgba(140, 180, 220, 0.5);
   text-align: center;
@@ -106,9 +109,6 @@ header {
 @media (max-width: 1200px) {
   .cards_grid {
     grid-template-columns: repeat(3, minmax(150px, 1fr));
-  }
-  .card_name {
-    font-size: clamp(1rem, 3vw, 2rem);
   }
 }
 
@@ -132,15 +132,12 @@ header {
     text-align: center;
     border: none;
     padding: 0;
+    margin: 0;
   }
 }
 
 @media (max-width: 500px) {
   .cards_grid {
     grid-template-columns: repeat(1, minmax(150px, 1fr));
-  }
-
-  .card_name {
-    font-size: clamp(1rem, 6vw, 2rem);
   }
 }
